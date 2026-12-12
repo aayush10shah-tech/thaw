@@ -29,7 +29,7 @@ Keys: 1–6 pick a cube, `+ - * /` fuse, `W` wait, `U` undo.
 ## How it works
 
 - `src/game.ts` holds the rules, a solver and the generator. The solver is a breadth-first search over the multiset of cube values, with melting applied after every move.
-- For each date, the generator draws a seeded tray and searches every line up to par moves. It picks a target that needs exactly par moves. On most days it also requires the target to be unreachable in par moves *without* melting, so the melt is part of every answer. In tests, 18 or more of every 21 days met this rule.
+- For each date, the generator draws a seeded tray and searches every line up to par moves. It picks a target that needs exactly par moves. On most days it also requires the target to be unreachable in par moves *without* melting, so the melt is part of every answer. In a check of the 140 days from Dec 10, 2026, 135 met this rule.
 - Progress, streaks and stats live in your browser's `localStorage`. Nothing is sent anywhere. The page runs under a strict Content-Security-Policy and makes no network requests after it loads.
 - Vite + React + TypeScript. The tests (`npm test`) check the rules, that par is the true minimum for three weeks of puzzles, the melt-only rule, and streaks.
 

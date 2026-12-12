@@ -1,0 +1,14 @@
+[
+ {"scene":"intro","pre":0.6,"lines":[["This is Thaw: a daily number puzzle where your numbers melt.",0.5]]},
+ {"scene":"rules","pre":0,"lines":[["Every day you get a tray of ice cubes and a target. Today, make seventy-one.",0.3],["Tap two cubes, then pick plus, minus, times or divide. They fuse into one fresh cube.",0.4]]},
+ {"scene":"twist","pre":0,"lines":[["Here's the twist. Every cube you don't touch melts by one, and a cube that reaches zero becomes a puddle.",0.5]]},
+ {"scene":"m1","pre":0,"lines":[["Two plus two makes four. The sixes melt to fives.",0.4]]},
+ {"scene":"m2","pre":0,"lines":[["Four times five is twenty, and the fifteen keeps melting, down to thirteen.",0.4]]},
+ {"scene":"m3","pre":0,"lines":[["Four times thirteen is fifty-two. The twenty melts to nineteen. Exactly what I need.",0.4]]},
+ {"scene":"m4","pre":0,"lines":[["Nineteen plus fifty-two. Seventy-one in four moves. Par is four, so that's frozen solid.",0.7]]},
+ {"scene":"loop","pre":0,"lines":[["You get a streak, a moves-over-par chart, and a spoiler-free result to share.",0.3],["Then Thaw shows a par line, so you can see a shortest answer.",0.5]]},
+ {"scene":"gen","pre":0,"lines":[["The tray comes from the date, so everyone plays the same puzzle, with no server.",0.3],["A built-in solver proves that par is the true minimum. On most days, the target can't be reached in par without melting.",0.5]]},
+ {"scene":"week","pre":0,"lines":[["Trays grow through the week. Mondays are easy, and weekends are hard.",0.4]]},
+ {"scene":"monday","pre":0,"lines":[["Melting is a tool. On Monday's tray, six times ten makes sixty.",0.3],["Fuse the two eights, and the sixty melts right onto fifty-nine.",0.7]]},
+ {"scene":"outro","pre":0,"lines":[["Thaw runs in any browser, with no account and no tracking. Made by Aayush Shah, with the assistance of Claude Code. Come back tomorrow for a new tray.",1.2]]}
+]

@@ -1,0 +1,24 @@
+// Devpost screenshots of the real game (dev server on :5191), Dec 12 tray.
+import { chromium } from 'playwright-core';
+const out = '../screenshots/';
+const b = await chromium.launch({ channel: 'chrome' });
+const c = await b.newContext({ viewport: { width: 1200, height: 800 }, deviceScaleFactor: 2 });
+await c.clock.setFixedTime(new Date(2026, 11, 12, 18, 30));
+const p = await c.newPage();
+await p.goto('http://localhost:5191/'); await p.waitForSelector('.cube');
+await p.addStyleTag({ content: 'html{zoom:1.3}' }); await p.waitForTimeout(500);
+const shot = async (n) => { await p.mouse.move(5, 5); await p.waitForTimeout(700); await p.screenshot({ path: out + n }); };
+const cube = (n) => p.click(`.tray .well:nth-child(${n}) .cube`);
+const op = (s) => p.locator('.ops .op').nth(['+', '−', '×', '÷'].indexOf(s)).click();
+await shot('01-how-to-play.png');
+await p.click('text=Start thawing'); await cube(3); await cube(4); await shot('02-pick-two-see-the-melt.png');
+await op('+'); await cube(4); await cube(1); await op('×'); await cube(2); await cube(5); await shot('03-mid-game-puddles.png');
+await op('×'); await shot('04-one-move-left.png');
+await cube(1); await cube(5); await op('+'); await p.waitForTimeout(1200); await shot('05-stats.png');
+await p.click('text=Close'); await p.evaluate(() => scrollTo(0, 230)); await shot('06-solved-par-line.png');
+const m = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
+await m.clock.setFixedTime(new Date(2026, 11, 14, 9, 0));
+const q = await m.newPage(); await q.goto('http://localhost:5191/'); await q.waitForSelector('.cube');
+await q.tap('text=Start thawing'); await q.tap('.tray .well:nth-child(2) .cube'); await q.tap('.tray .well:nth-child(4) .cube'); await q.waitForTimeout(700);
+await q.screenshot({ path: out + '07-mobile-monday.png' });
+await b.close(); console.log('ok');
